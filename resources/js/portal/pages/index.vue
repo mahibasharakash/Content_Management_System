@@ -526,8 +526,9 @@ export default {
         },
 
         // short name
-        shortName(name) {
-            return name.split(" ").map(word => word[0].toUpperCase()).join("");
+        shortName(fullName) {
+            const parts = fullName.trim().split(" ");
+            return (parts[0][0] + parts[1][0]).toUpperCase();
         },
 
     }
