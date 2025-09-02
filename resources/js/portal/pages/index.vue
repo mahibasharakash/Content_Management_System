@@ -82,8 +82,13 @@
                         <tbody class="w-full">
                             <tr class="w-full bg-white duration-500 hover:bg-gray-100" v-for="(each, index) in listData" :key="index">
                                 <td class="min-w-[190px] max-w-[190px] font-medium text-start px-5 py-2 text-xs text-gray-700">
-                                    <div class="truncate">
-                                        {{ each.name }}
+                                    <div class="flex justify-start items-center gap-3">
+                                        <div class="bg-gray-600 text-white rounded-full min-w-[50px] max-w-[50px] min-h-[50px] max-h-[50px] inline-flex justify-center items-center">
+                                            {{ shortName(each.name) }}
+                                        </div>
+                                        <div class="truncate">
+                                            {{ each.name }}
+                                        </div>
                                     </div>
                                 </td>
                                 <td class="min-w-[250px] max-w-[250px] font-medium text-start px-5 py-2 text-xs text-gray-700">
@@ -518,6 +523,11 @@ export default {
             this.params.page = 1;
             this.pageStart = 1;
             await this.listApi();
+        },
+
+        // short name
+        shortName(name) {
+            return name.split(" ").map(word => word[0].toUpperCase()).join("");
         },
 
     }
